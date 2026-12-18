@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Mail, FileText } from "lucide-react";
+import { ArrowLeft, Send, FileText } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import { config } from "@/data/config";
 
@@ -21,16 +21,18 @@ export default function ResumeView() {
         </h1>
         <p className="mx-auto mb-8 max-w-lg leading-8 text-muted-foreground">
           {isFa
-            ? "نسخه PDF رزومه هنوز به سایت اضافه نشده است. برای دریافت رزومه و اطلاعات بیشتر، از طریق ایمیل با من در ارتباط باش."
-            : "The downloadable PDF résumé has not been added yet. Email me and I’ll share my résumé and further information directly."}
+            ? "برای دریافت رزومه یا صحبت درباره فرصت همکاری، از طریق تلگرام پیام بده."
+            : "Message me on Telegram to request my résumé or discuss a potential opportunity."}
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <a
-            href={`mailto:${config.email}?subject=${encodeURIComponent(isFa ? "درخواست رزومه" : "Résumé request")}`}
+            href={`${config.social.telegram}?text=${encodeURIComponent(isFa ? "سلام کسری، برای دریافت رزومه پیام می‌دهم." : "Hi Kasra, I’d like to request your résumé.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            <Mail className="h-4 w-4" />
-            {isFa ? "ارسال ایمیل" : "Email me"}
+            <Send className="h-4 w-4" />
+            {isFa ? "درخواست رزومه در تلگرام" : "Request résumé on Telegram"}
           </a>
           <Link
             href="/"

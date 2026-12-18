@@ -1,209 +1,157 @@
 <div align="center">
+  <img src="public/assets/branding/kasra-avatar.webp" alt="KasraDev avatar" width="148" />
+  <h1>KasraDev — Interactive Portfolio</h1>
+  <p><strong>A personal portfolio for Kasra (KasraDev), showcasing web design, development, and interactive web experiments.</strong></p>
+  <p>
+    <a href="https://kasradev.ir">Portfolio</a> ·
+    <a href="https://github.com/KasraDev404">GitHub</a> ·
+    <a href="https://t.me/KasraD3v">Telegram</a> ·
+    <a href="https://www.linkedin.com/in/KasraD3v/">LinkedIn</a>
+  </p>
 
-# 🚀 3D Portfolio
-
-**A developer portfolio you can actually play with.** Press keys on a 3D keyboard, watch other visitors' cursors fly by, and chat with whoever's online.
-
-### [✨ Live Demo → nareshkhatri.dev](https://nareshkhatri.dev)
-
-[![GitHub stars](https://img.shields.io/github/stars/Naresh-Khatri/3d-portfolio?style=flat&logo=github)](https://github.com/Naresh-Khatri/3d-portfolio/stargazers)
-[![Forks](https://img.shields.io/github/forks/Naresh-Khatri/3d-portfolio?style=flat&logo=github)](https://github.com/Naresh-Khatri/3d-portfolio/network/members)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Naresh-Khatri/3d-portfolio)
-
-<!-- swap for demo video: drag an .mp4 into the GitHub web editor, paste the user-attachments URL on its own line here -->
-![Portfolio Preview](https://github.com/Naresh-Khatri/3d-portfolio/blob/main/public/assets/projects-screenshots/portfolio/landing.png?raw=true)
-
+  [![GitHub stars](https://img.shields.io/github/stars/KasraDev404/KasraPortfolio?style=flat&logo=github)](https://github.com/KasraDev404/KasraPortfolio/stargazers)
+  [![Forks](https://img.shields.io/github/forks/KasraDev404/KasraPortfolio?style=flat&logo=github)](https://github.com/KasraDev404/KasraPortfolio/network/members)
+  [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 </div>
 
-> **Free to use!** This portfolio is open source. If you use it, a credit/link back would be really appreciated 🙏
+---
 
-## ✨ Features
+## About
 
-- **Interactive 3D Keyboard** — Programmatically generated Chibi keyboard where each keycap represents a skill, revealing titles and descriptions on hover/press. Try colors, logos, and layouts in the [Chibi keycap customizer](https://chibi.nareshkhatri.dev/demo/keycaps).
-- **Live Multiplayer** — See other visitors' cursors in realtime, who's online, and chat with them ([details](#-realtime-features-optional))
-- **Buttery Animations** — GSAP + Framer Motion powered scroll, hover, and reveal animations
-- **Space Theme** — Floating particles on a dark canvas for a cosmic vibe
-- **Easter Eggs** — Open DevTools and follow the clues 🐱
-- **Light & Dark Mode** — Full theme support with cheeky disclaimer toasts
-- **Responsive** — Works across all screen sizes
-- **Contact Form** — Email delivery via Resend
-- **Analytics** _(optional)_ — Umami analytics integration
+This repository contains the source code for the **KasraDev** personal portfolio. It is built as an interactive, responsive experience rather than a static résumé page, with a 3D keyboard, motion-led sections, project showcases, and direct contact options.
 
-## 🛠️ Tech Stack
-
-| Layer | Technologies |
+| | |
 |---|---|
-| **Framework** | Next.js 16.2.2, React 19.2.4, TypeScript |
-| **Styling** | Tailwind CSS, Shadcn UI, Aceternity UI |
-| **Animation** | GSAP, Framer Motion |
-| **3D** | @chibi3d/runtime, Three.js, React Three Fiber |
-| **Email** | Resend |
-| **Misc** | Lenis (smooth scroll), Zod, next-themes |
+| **Name** | Kasra / KasraDev |
+| **GitHub** | [@KasraDev404](https://github.com/KasraDev404) |
+| **Telegram** | [@KasraD3v](https://t.me/KasraD3v) |
+| **Email** | [KasraD3v@gmail.com](mailto:KasraD3v@gmail.com) |
+| **Portfolio URL** | [kasradev.ir](https://kasradev.ir) |
 
----
+## Features
 
-## 🚀 Getting Started
+- **Interactive 3D keyboard** — keyboard keys represent the technologies and skills configured in the project; visitors can interact with the keys to explore them.
+- **Motion and transitions** — animated reveals, hover states, and scrolling effects using GSAP and Motion.
+- **Portfolio sections** — hero, experience, skills, projects, blog, and contact sections.
+- **Telegram-first project enquiries** — the contact form validates a name, email, and project description, then opens a pre-filled message addressed to [@KasraD3v](https://t.me/KasraD3v). The visitor must press **Send** in Telegram; the website does not send messages automatically.
+- **Optional realtime client features** — live cursors, online presence, and visitor chat can be enabled when a compatible WebSocket backend is configured.
+- **Responsive layout** — designed to work across desktop, tablet, and mobile screens.
+- **Light and dark themes** — theme switching is included.
+- **SEO metadata** — page metadata and Person structured data are populated from the central site configuration.
+- **Live repository stars** — the header reads `stargazers_count` from the GitHub repository configured in `src/data/config.ts`. The value is cached and refreshed on a five-minute interval.
 
-### Prerequisites
+> **Skills accuracy:** The keyboard is populated from `src/data/constants.ts`. Review that list and its descriptions before publishing so it reflects only technologies and skills you want to present publicly.
 
-- Node.js 20.9+ for Next.js 16; use a current LTS release with pnpm 11
-- pnpm 11.20.0
+## Tech stack
 
-### Installation
+| Area | Technologies |
+|---|---|
+| Framework | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS, Sass, Radix UI-based components |
+| Motion | GSAP, Motion |
+| 3D | Three.js, React Three Fiber, `@chibi3d/runtime` |
+| Realtime client | Socket.IO Client |
+| Validation | Zod |
+| Content | MDX, `next-mdx-remote`, `gray-matter` |
 
-1. **Clone the repository:**
+## Getting started
 
-    ```bash
-    git clone https://github.com/Naresh-Khatri/3d-portfolio.git
-    cd 3d-portfolio
-    ```
+### Requirements
 
-2. **Install dependencies:**
+- Node.js `>=20.9.0`
+- pnpm `11.20.0` (the package manager version is pinned in `package.json`)
 
-    ```bash
-    pnpm install
-    ```
+### Install and run
 
-3. **Set up environment variables:**
+```bash
+git clone https://github.com/KasraDev404/KasraPortfolio.git
+cd KasraPortfolio
+corepack enable
+corepack prepare pnpm@11.20.0 --activate
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
 
-    Copy `.env.example` to `.env.local` and fill in the values:
+Open [http://localhost:3000](http://localhost:3000).
 
-    ```bash
-    cp .env.example .env.local
-    ```
+### Environment variables
 
-    | Variable | Required | Description |
-    |---|---|---|
-    | `RESEND_API_KEY` | Yes | API key from [Resend](https://resend.com) for the contact form |
-    | `NEXT_PUBLIC_WS_URL` | No | WebSocket server URL for realtime features (cursors, chat, presence) |
-    | `UMAMI_DOMAIN` | No | Umami analytics script URL |
-    | `UMAMI_SITE_ID` | No | Umami website ID |
+The Telegram contact form does not require an API key or backend. It opens a pre-filled draft using the Telegram username in the site configuration.
 
-4. **Run the development server:**
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_WS_URL` | No | WebSocket backend URL for live cursors, presence, and chat. Leave empty to disable realtime features. |
+| `UMAMI_DOMAIN` | No | Full Umami script URL. |
+| `UMAMI_SITE_ID` | No | Umami website ID for analytics. |
+| `UMAMI_DEPLOY_SITE_ID` | No | Umami site ID used by the optional deployment-host collection endpoint. |
+| `NEXT_PUBLIC_GA_ID` | No | Google Analytics measurement ID. |
+| `NEXT_PUBLIC_PROMO_URL` | No | Optional promotional toast destination URL. |
+| `NEXT_PUBLIC_PROMO_TEXT` | No | Optional promotional toast text. |
+| `NEXT_PUBLIC_PROMO_TITLE` | No | Optional promotional toast title. |
+| `NEXT_PUBLIC_PROMO_ICON` | No | Optional promotional toast icon. |
+| `RESEND_API_KEY` | No | Legacy email API route only; it is not used by the Telegram contact form. |
 
-    ```bash
-    pnpm dev
-    ```
+## Personalization
 
-5. Open [http://localhost:3000](http://localhost:3000) and see the magic ✨
+Most public identity and external links are centralized in [`src/data/config.ts`](src/data/config.ts). This file controls the site title, description, author, email, canonical site URL, GitHub account/repository, and social links.
 
----
+The GitHub star counter is configured as:
 
-## Code checks
+```ts
+githubUsername: "KasraDev404",
+githubRepo: "KasraPortfolio",
+```
 
-Run these before opening a pull request:
+The server fetches the repository's public GitHub API endpoint:
+
+```text
+https://api.github.com/repos/KasraDev404/KasraPortfolio
+```
+
+The displayed number comes from the repository's actual `stargazers_count`, not a hard-coded value. It is cached for five minutes. Clicking the counter opens the same repository.
+
+Other content to review before launch:
+
+| File | Purpose |
+|---|---|
+| `src/data/constants.ts` | Keyboard skills and their descriptions |
+| `src/data/projects.tsx` | Project cards and project information |
+| `src/components/sections/experience.tsx` | Experience section content |
+| `src/content/blogs/` | Blog posts |
+| `public/assets/` | Images, avatars, icons, and other visual assets |
+
+## Contact flow
+
+The contact form collects a name, email address, and project/collaboration details. After validation, the site creates a Persian or English message and opens [@KasraD3v on Telegram](https://t.me/KasraD3v) with that text pre-filled. The visitor reviews the message and sends it from Telegram. If the browser blocks the new tab, a fallback link appears below the form.
+
+This is a client-side handoff: the form does **not** silently send a Telegram message, store submissions, or require a Telegram bot token.
+
+## Optional realtime features
+
+The portfolio includes a client integration for live cursors, online presence, and visitor chat. These features require a compatible external WebSocket backend. Set `NEXT_PUBLIC_WS_URL` to that service's URL to enable the client connection. The backend itself is not included in this repository; without the variable, the rest of the portfolio remains usable.
+
+## Quality checks
+
+Run the available checks before publishing changes:
 
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm build
 ```
 
-Next.js 16 no longer runs lint during builds. The ESLint CLI uses `eslint.config.mjs`. New React Compiler diagnostics for refs, immutability, effect state updates, and manual memoization report warnings while existing animation and realtime components are migrated. Hook ordering violations remain errors.
+## Deployment
 
-Blog frontmatter requires a title, summary, and `publishedAt` date in `YYYY-MM-DD` format. Optional fields are `image`, `author`, and a list of `tags`. Invalid frontmatter raises a content error; unknown blog slugs return a 404.
+The project can be deployed to [Vercel](https://vercel.com):
 
-Files under `public/assets` can be replaced at the same URL and cache for one hour before revalidation. Next.js content-hashed static assets retain immutable caching.
+1. Push the repository to GitHub.
+2. Import `KasraDev404/KasraPortfolio` in Vercel.
+3. Add any optional environment variables needed for analytics or realtime features.
+4. Deploy. Subsequent pushes to the connected branch can trigger deployments.
 
----
+## Credits and license
 
-## 🎨 Make It Your Own
-
-All personal info is centralized in [`src/data/config.ts`](src/data/config.ts). Edit this single file to rebrand the portfolio:
-
-```ts
-const config = {
-  title: "Your Name | Your Title",
-  description: {
-    long: "Your long description for SEO...",
-    short: "Your short description...",
-  },
-  keywords: ["your", "keywords"],
-  author: "Your Name",
-  email: "you@example.com",
-  site: "https://yoursite.com",
-
-  // GitHub stars button in the header
-  githubUsername: "your-github-username",
-  githubRepo: "your-repo-name",
-
-  social: {
-    twitter: "https://x.com/you",
-    linkedin: "https://linkedin.com/in/you",
-    instagram: "https://instagram.com/you",
-    facebook: "https://facebook.com/you",
-    github: "https://github.com/you",
-  },
-};
-```
-
-Other files you'll want to customize:
-
-| File | What to change |
-|---|---|
-| `src/data/projects.tsx` | Your projects, screenshots, descriptions, and tech stacks |
-| `src/data/constants.ts` | Skills list (name, description, icon) and work experience |
-| `public/assets/` | Your images, OG image, and project screenshots |
-
----
-
-## ⌨️ Customize the 3D keyboard
-
-Try colors, logos, and layouts in the [Chibi keycap customizer](https://chibi.nareshkhatri.dev/demo/keycaps), then apply your choices to `SKILLS` in [`src/data/constants.ts`](src/data/constants.ts):
-
-- `keyboardColor`: keycap color, such as `"#ff9408"`.
-- `keyboardIcon`: copy an SVG URL from [thesvg.org](https://thesvg.org) and paste it here. You can also use a local file under `public/assets/keyboard/logos/`.
-- `label` and `shortDescription`: text shown when interacting with a key.
-- `shortcut`: optional physical key code, such as `"KeyQ"`. Keep shortcuts unique; defaults follow QWERTY letter order.
-
-The demo accepts logo names too, but `keyboardIcon` needs an image URL or local asset path. Without keyboard overrides, keys use the skill's `color` and `icon`.
-
-Keys follow the order of `SKILLS`. To change the default six columns, pass a second argument to `createKeyboardScene` in [`keyboard-scene.tsx`](src/components/keyboard/keyboard-scene.tsx). Rows adjust automatically to the skill count.
-
----
-
-## 🔌 Realtime Features (Optional)
-
-The portfolio supports optional realtime features powered by a **separate backend API**:
-
-- 🖱️ **Live cursors** — See other visitors' cursors in realtime
-- 👥 **Online presence** — Shows who's currently on the site
-- 💬 **Chat** — Live chat between visitors
-- **Zombie Survival** with multiplayer and leaderboards on the live site.
-
-These features activate automatically when the `NEXT_PUBLIC_WS_URL` environment variable is set. Without it, the portfolio works perfectly fine as a static site — no realtime features, no backend dependency.
-
-> [!NOTE]
-> The backend API is **not open source**. This is intentional! Too many people have cloned the portfolio and claimed they built it from scratch. The realtime server stays private to keep the live experience unique and make it stand out.
-
-
----
-
-## 🚀 Deployment
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Naresh-Khatri/3d-portfolio)
-
-This site is deployed on **Vercel**. To deploy your own:
-
-1. Push your code to a GitHub repository
-2. Connect the repository to [Vercel](https://vercel.com)
-3. Add your environment variables in the Vercel dashboard
-4. Vercel handles the rest — automatic deployments on every push
-
----
-
-## 🤝 Contributing
-
-If you'd like to contribute or suggest improvements, feel free to open an issue or submit a pull request. All contributions are welcome!
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-If you use this portfolio, a credit or link back to the [original repo](https://github.com/Naresh-Khatri/3d-portfolio) would be much appreciated ❤️
-
-Note on analytics: a deployed copy reports its own hostname once per browser (nothing else — no visitor, page, or referrer data) so I can see where the template gets used.
+This customized portfolio is based on the open-source 3D portfolio project by [Naresh Khatri](https://github.com/Naresh-Khatri/3d-portfolio). The original MIT license and its copyright notice are retained in [`LICENSE`](LICENSE). KasraDev branding and custom content in this repository are maintained separately from the original project attribution.

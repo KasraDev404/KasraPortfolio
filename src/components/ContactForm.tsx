@@ -1,169 +1,130 @@
 "use client";
-import { ChevronRight, Loader2 } from "lucide-react";
+
+import { ChevronRight, Send } from "lucide-react";
 import React from "react";
+import { z } from "zod";
+import { useLanguage } from "@/contexts/language-context";
+import { config } from "@/data/config";
+import { cn } from "@/lib/utils";
 import { Label } from "./ui/label";
 import { Input } from "./ui/ace-input";
 import { Textarea } from "./ui/ace-textarea";
-import { cn } from "@/lib/utils";
-import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
-import { useRouter } from "next/navigation";
-import { z } from "zod";
-import { useLanguage } from "@/contexts/language-context";
+import { useToast } from "./ui/use-toast";
 
-const formSchema = z.object({
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
+type Field = "fullName" | "email" | "message";
+type FieldErrors = Partial<Record<Field, string>>;
 
-type FieldErrors = Partial<Record<keyof z.infer<typeof formSchema>, string>>;
+const createSchema = (isFa: boolean) =>
+  z.object({
+    fullName: z.string().trim().min(2, isFa ? "نام باید حداقل ۲ کاراکتر باشد." : "Name must be at least 2 characters."),
+    email: z.string().trim().email(isFa ? "لطفاً ایمیل معتبری وارد کن." : "Please enter a valid email address."),
+    message: z.string().trim().min(10, isFa ? "توضیحات پروژه باید حداقل ۱۰ کاراکتر باشد." : "Project details must be at least 10 characters."),
+  });
 
-const ContactForm = () => {
+export default function ContactForm() {
   const { isFa } = useLanguage();
+  const { toast } = useToast();
   const [fullName, setFullName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [message, setMessage] = React.useState("");
-  const [loading, setLoading] = React.useState(false);
   const [errors, setErrors] = React.useState<FieldErrors>({});
+  const [telegramDraftUrl, setTelegramDraftUrl] = React.useState<string | null>(null);
 
-  const { toast } = useToast();
-  const router = useRouter();
+  const clearError = (field: Field) => {
+    setErrors((previous) => ({ ...previous, [field]: undefined }));
+    setTelegramDraftUrl(null);
+  };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setErrors({});
+    setTelegramDraftUrl(null);
 
-    const result = formSchema.safeParse({ fullName, email, message });
+    const result = createSchema(isFa).safeParse({ fullName, email, message });
     if (!result.success) {
-      const fieldErrors: FieldErrors = {};
-      result.error.issues.forEach((issue) => {
-        const field = issue.path[0] as keyof FieldErrors;
-        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
-      });
-      setErrors(fieldErrors);
+      const nextErrors: FieldErrors = {};
+      for (const issue of result.error.issues) {
+        const field = issue.path[0];
+        if ((field === "fullName" || field === "email" || field === "message") && !nextErrors[field]) {
+          nextErrors[field] = issue.message;
+        }
+      }
+      setErrors(nextErrors);
       return;
     }
 
-    setLoading(true);
-    try {
-      const res = await fetch("/api/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, message }),
-      });
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error || `Request failed (${res.status})`);
-      }
-      toast({
-        title: isFa ? "پیام دریافت شد!" : "Thank you!",
-        description: isFa ? "در اولین فرصت با شما تماس می‌گیرم." : "I’ll get back to you as soon as possible.",
-        variant: "default",
-        className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
-      });
-      setLoading(false);
-      setFullName("");
-      setEmail("");
-      setMessage("");
-      const timer = setTimeout(() => {
-        router.push("/");
-        clearTimeout(timer);
-      }, 1000);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Something went wrong. Please try again.";
-      toast({
-        title: isFa ? "خطا" : "Error",
-        description: isFa ? `ارسال پیام انجام نشد: ${errorMessage}` : errorMessage,
-        className: cn(
-          "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
-        ),
-        variant: "destructive",
-      });
-    }
-    setLoading(false);
+    const text = isFa
+      ? ["سلام کسری، برای همکاری در یک پروژه پیام می‌دهم.", "", `نام: ${result.data.fullName}`, `ایمیل: ${result.data.email}`, "", "توضیحات پروژه:", result.data.message].join("\n")
+      : ["Hi Kasra, I’d like to discuss a project with you.", "", `Name: ${result.data.fullName}`, `Email: ${result.data.email}`, "", "Project details:", result.data.message].join("\n");
+
+    // Telegram opens a pre-filled draft; the visitor must press Send there.
+    const telegramUrl = new URL(config.social.telegram);
+    telegramUrl.searchParams.set("text", text);
+    const draftUrl = telegramUrl.toString();
+    setTelegramDraftUrl(draftUrl);
+    window.open(draftUrl, "_blank", "noopener,noreferrer");
+
+    toast({
+      title: isFa ? "پیش‌نویس پیام آماده است" : "Your message draft is ready",
+      description: isFa
+        ? "تلگرام با پیام آماده باز می‌شود؛ برای ارسال نهایی، دکمه ارسال را در تلگرام بزن. اگر باز نشد، از لینک زیر استفاده کن."
+        : "Telegram opens with your message ready. Press Send in Telegram to deliver it. If it did not open, use the link below.",
+      variant: "default",
+      className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
+    });
   };
+
   return (
-    <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit} aria-busy={loading}>
-      <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
+    <form className="w-full mx-auto sm:mt-4" onSubmit={handleSubmit}>
+      <div className="mb-4 flex flex-col space-y-2 md:flex-row md:space-x-2 md:space-y-0">
         <LabelInputContainer>
           <Label htmlFor="fullname">{isFa ? "نام و نام خانوادگی" : "Full name"}</Label>
-          <Input
-            id="fullname"
-            placeholder={isFa ? "نام شما" : "Your Name"}
-            type="text"
-            value={fullName}
-            onChange={(e) => { setFullName(e.target.value); setErrors((p) => ({ ...p, fullName: undefined })); }}
-          />
-          {errors.fullName && <p className="text-sm text-red-500">{errors.fullName}</p>}
+          <Input id="fullname" name="fullName" autoComplete="name" placeholder={isFa ? "نام شما" : "Your name"} type="text" value={fullName} onChange={(e) => { setFullName(e.target.value); clearError("fullName"); }} aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? "fullname-error" : undefined} />
+          {errors.fullName && <p id="fullname-error" className="text-sm text-red-500">{errors.fullName}</p>}
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
-          <Label htmlFor="email">{isFa ? "آدرس ایمیل" : "Email Address"}</Label>
-          <Input
-            id="email"
-            placeholder="you@example.com"
-            type="email"
-            value={email}
-            onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: undefined })); }}
-          />
-          {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
+          <Label htmlFor="email">{isFa ? "آدرس ایمیل" : "Email address"}</Label>
+          <Input id="email" name="email" autoComplete="email" placeholder="you@example.com" type="email" value={email} onChange={(e) => { setEmail(e.target.value); clearError("email"); }} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />
+          {errors.email && <p id="email-error" className="text-sm text-red-500">{errors.email}</p>}
         </LabelInputContainer>
       </div>
-      <div className="grid w-full gap-1.5 mb-4">
-        <Label htmlFor="content">{isFa ? "پیام شما" : "Your Message"}</Label>
-        <Textarea
-          placeholder={isFa ? "درباره پروژه‌ات بنویس..." : "Tell me about your project..."}
-          id="content"
-          value={message}
-          onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}
-        />
-        {errors.message && <p className="text-sm text-red-500">{errors.message}</p>}
+
+      <div className="mb-4 grid w-full gap-1.5">
+        <Label htmlFor="content">{isFa ? "درباره پروژه و نوع همکاری" : "Project and collaboration details"}</Label>
+        <Textarea id="content" name="message" placeholder={isFa ? "درباره پروژه، نیازها و زمان‌بندی موردنظرت بنویس..." : "Tell me about the project, what you need, and your expected timeline..."} value={message} onChange={(e) => { setMessage(e.target.value); clearError("message"); }} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} />
+        {errors.message && <p id="message-error" className="text-sm text-red-500">{errors.message}</p>}
         <p className="text-sm text-muted-foreground">
-          {isFa ? "اطلاعات شما محرمانه باقی می‌ماند." : "I’ll never share your data with anyone else. Pinky promise!"}
+          {isFa ? "اطلاعات فقط در پیش‌نویس تلگرام قرار می‌گیرد و بدون اقدام تو ارسال نمی‌شود." : "Your details are added to a Telegram draft and are not sent until you press Send."}
         </p>
       </div>
-      <Button
-        disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
-        type="submit"
-      >
-        {loading ? (
-          <div className="flex items-center justify-center">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>{isFa ? "لطفاً صبر کنید" : "Please wait"}</p>
-          </div>
-        ) : (
-          <div className="flex items-center justify-center">
-            {isFa ? "ارسال پیام" : "Send Message"} <ChevronRight className="w-4 h-4 ml-4" />
-          </div>
-        )}
+
+      <Button type="submit" className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:from-zinc-900 dark:to-zinc-900 dark:bg-zinc-800">
+        <span className="flex items-center justify-center"><Send className="mr-2 h-4 w-4" />{isFa ? "ادامه و ارسال در تلگرام" : "Continue to Telegram"}<ChevronRight className="ml-3 h-4 w-4" /></span>
         <BottomGradient />
       </Button>
+
+      {telegramDraftUrl && (
+        <p className="mt-3 text-center text-sm text-muted-foreground">
+          {isFa ? "تلگرام باز نشد؟ " : "Telegram did not open? "}
+          <a href={telegramDraftUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4">
+            {isFa ? "باز کردن پیش‌نویس پیام" : "Open your Telegram draft"}
+          </a>
+        </p>
+      )}
     </form>
   );
-};
+}
 
-export default ContactForm;
+function LabelInputContainer({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("flex w-full flex-col space-y-2", className)}>{children}</div>;
+}
 
-const LabelInputContainer = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div className={cn("flex flex-col space-y-2 w-full", className)}>
-      {children}
-    </div>
-  );
-};
-
-const BottomGradient = () => {
+function BottomGradient() {
   return (
     <>
-      <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-brand to-transparent" />
-      <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent orange-400 to-transparent" />
+      <span className="group-hover/btn:opacity-100 absolute inset-x-0 -bottom-px block h-px bg-gradient-to-r from-transparent via-brand to-transparent opacity-0 transition duration-500" />
+      <span className="group-hover/btn:opacity-100 absolute inset-x-10 -bottom-px mx-auto block h-px w-1/2 bg-gradient-to-r from-transparent via-orange-400 to-transparent opacity-0 blur-sm transition duration-500" />
     </>
   );
-};
+}

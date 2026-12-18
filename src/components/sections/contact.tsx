@@ -24,17 +24,19 @@ const ContactSection = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 z-[9999] mx-4">
         <Card className="min-w-7xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
           <CardHeader>
-            <CardTitle className="text-4xl">{isFa ? "فرم تماس" : "Contact Form"}</CardTitle>
+            <CardTitle className="text-4xl">{isFa ? "درخواست همکاری" : "Project Enquiry"}</CardTitle>
             <CardDescription>
-              {isFa ? "می‌توانی مستقیماً از طریق ایمیل با من در ارتباط باشی: " : "Please contact me directly at "}
+              {isFa
+                ? "اطلاعاتت و توضیح کوتاهی از پروژه را وارد کن؛ یک پیام آماده در گفت‌وگوی تلگرام من باز می‌شود."
+                : "Share your details and a short project brief. A pre-filled message will open in my Telegram chat."}{" "}
               <a
                 target="_blank"
-                href={`mailto:${config.email}`}
-                className="text-gray-200 cursor-can-hover rounded-lg"
+                rel="noopener noreferrer"
+                href={config.social.telegram}
+                className="rounded-lg font-semibold text-foreground underline underline-offset-4"
               >
-                {config.email.replace(/@/g, "(at)")}
-              </a>{" "}
-              {isFa ? " یا اطلاعاتت را در فرم وارد کن." : " or drop your info here."}
+                {isFa ? "یا مستقیم در تلگرام پیام بده." : "Or message me directly on Telegram."}
+              </a>
             </CardDescription>
           </CardHeader>
           <CardContent>

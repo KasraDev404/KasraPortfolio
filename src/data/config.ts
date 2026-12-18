@@ -9,14 +9,14 @@ const config = {
   tagline: "Creative Web Designer & Developer",
   email: "KasraD3v@gmail.com",
   site: "https://kasradev.ir",
-  githubUsername: "kasradev404",
-  githubRepo: "3d-portfolio",
+  githubUsername: "KasraDev404",
+  githubRepo: "KasraPortfolio",
   get ogImg() { return this.site + "/assets/seo/og-image.png"; },
   portfoliosHere: "https://kasradev.ir",
   social: {
     linkedin: "https://www.linkedin.com/in/KasraD3v/",
     telegram: "https://t.me/KasraD3v",
-    github: "https://github.com/kasradev404",
+    github: "https://github.com/KasraDev404",
   },
 };
 export { config };
